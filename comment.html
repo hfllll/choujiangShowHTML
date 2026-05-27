@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>幸运大抽奖 - 评价截图上传</title>
+  <meta
+    name="description"
+    content="用户评价截图上传与抽奖活动 H5 页面，包含表单填写、截图上传、步骤指引与底部固定提交操作。"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#172033',
+            mist: '#6D7893',
+            line: '#D9E1F0',
+            shell: '#F4F7FB',
+            paper: '#FBFDFF',
+            brand: {
+              50: '#EEF8FF',
+              100: '#D8F0FF',
+              200: '#B1E2FF',
+              300: '#82D0FF',
+              400: '#47BAFF',
+              500: '#249EF4',
+              600: '#167FCA',
+              700: '#1564A0',
+            },
+            mint: {
+              400: '#59D7B3',
+              500: '#29C79A',
+              600: '#16A47E',
+            },
+            coral: {
+              400: '#FF8A7A',
+              500: '#FF6F61',
+              600: '#F55A4A',
+            },
+          },
+          boxShadow: {
+            shell: '0 28px 80px rgba(26, 43, 74, 0.12)',
+            glass: '0 20px 50px rgba(39, 73, 129, 0.12)',
+            soft: '0 12px 30px rgba(31, 50, 89, 0.10)',
+            cta: '0 18px 35px rgba(34, 160, 133, 0.28)',
+            active: '0 10px 22px rgba(31, 50, 89, 0.16)',
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap");
+
+    :root {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      font-family: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(71, 186, 255, 0.18) 0%, rgba(71, 186, 255, 0) 28%),
+        linear-gradient(180deg, #f7f9fd 0%, #eef3f9 100%);
+    }
+
+    body {
+      color: #172033;
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    .hero-grid {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 20% 20%, rgba(124, 221, 255, 0.65), rgba(124, 221, 255, 0) 28%),
+        radial-gradient(circle at 80% 10%, rgba(122, 148, 255, 0.48), rgba(122, 148, 255, 0) 26%),
+        linear-gradient(140deg, #0f172a 0%, #16345e 38%, #126287 72%, #1ea9a6 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid::before,
+    .hero-grid::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      inset: auto;
+      border-radius: 999px;
+      filter: blur(2px);
+    }
+
+    .hero-grid::before {
+      width: 180px;
+      height: 180px;
+      right: -42px;
+      top: -34px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .hero-grid::after {
+      width: 220px;
+      height: 220px;
+      left: -80px;
+      bottom: -88px;
+      background: radial-gradient(circle, rgba(41, 199, 154, 0.35) 0%, rgba(41, 199, 154, 0) 72%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.68;
+      filter: blur(2px);
+      animation: floatOrb 8s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 110px;
+      height: 110px;
+      top: 18px;
+      right: 18px;
+      background: radial-gradient(circle, rgba(162, 230, 255, 0.75) 0%, rgba(162, 230, 255, 0) 72%);
+    }
+
+    .orb-2 {
+      width: 140px;
+      height: 140px;
+      left: -24px;
+      bottom: 34px;
+      background: radial-gradient(circle, rgba(115, 214, 189, 0.55) 0%, rgba(115, 214, 189, 0) 72%);
+      animation-delay: -2s;
+    }
+
+    .orb-3 {
+      width: 84px;
+      height: 84px;
+      right: 74px;
+      bottom: 20px;
+      background: radial-gradient(circle, rgba(255, 143, 125, 0.4) 0%, rgba(255, 143, 125, 0) 72%);
+      animation-delay: -4s;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.82));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.76);
+      box-shadow:
+        0 24px 60px rgba(39, 73, 129, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .field-shell {
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease,
+        background-color 180ms ease;
+    }
+
+    .field-shell:hover {
+      transform: translateY(-1px);
+    }
+
+    .field-shell:has(input:focus-visible) {
+      border-color: rgba(36, 158, 244, 0.55);
+      box-shadow:
+        0 0 0 4px rgba(36, 158, 244, 0.12),
+        0 14px 28px rgba(25, 70, 130, 0.10);
+    }
+
+    .field-shell.is-error {
+      border-color: rgba(245, 90, 74, 0.55);
+      box-shadow:
+        0 0 0 4px rgba(245, 90, 74, 0.10),
+        0 12px 24px rgba(163, 61, 49, 0.10);
+    }
+
+    .field-shell.is-success {
+      border-color: rgba(22, 164, 126, 0.46);
+      box-shadow:
+        0 0 0 4px rgba(22, 164, 126, 0.09),
+        0 12px 24px rgba(20, 116, 89, 0.09);
+    }
+
+    .upload-zone {
+      background:
+        linear-gradient(180deg, rgba(238, 248, 255, 0.9), rgba(250, 253, 255, 0.88)),
+        linear-gradient(135deg, rgba(71, 186, 255, 0.14), rgba(41, 199, 154, 0.12));
+      border: 1.5px dashed rgba(36, 158, 244, 0.3);
+      transition:
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .upload-zone:hover {
+      border-color: rgba(36, 158, 244, 0.5);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(36, 158, 244, 0.10);
+    }
+
+    .upload-zone.is-active {
+      border-color: rgba(41, 199, 154, 0.6);
+      box-shadow:
+        0 0 0 4px rgba(41, 199, 154, 0.10),
+        0 16px 28px rgba(22, 164, 126, 0.12);
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 14px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(36, 158, 244, 0.18), rgba(36, 158, 244, 0.58), rgba(36, 158, 244, 0.12));
+    }
+
+    .timeline-line.warm {
+      background: linear-gradient(180deg, rgba(255, 111, 97, 0.18), rgba(255, 111, 97, 0.58), rgba(255, 111, 97, 0.12));
+    }
+
+    .step-dot {
+      box-shadow:
+        0 6px 14px rgba(36, 158, 244, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .step-dot.warm {
+      box-shadow:
+        0 6px 14px rgba(245, 90, 74, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .service-link {
+      transition: color 160ms ease, opacity 160ms ease;
+    }
+
+    .service-link:hover {
+      color: #167fca;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #29c79a 0%, #1fb68d 38%, #249ef4 100%);
+      box-shadow:
+        0 18px 35px rgba(34, 160, 133, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+    }
+
+    .cta-button:hover {
+      filter: brightness(1.03);
+      box-shadow:
+        0 20px 38px rgba(34, 160, 133, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .cta-button:active {
+      transform: scale(0.985);
+      box-shadow:
+        0 10px 22px rgba(31, 50, 89, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .status-toast {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease;
+    }
+
+    .status-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-chip {
+      animation: chipFloat 4.8s ease-in-out infinite;
+    }
+
+    .hero-chip.delay-1 {
+      animation-delay: -1.4s;
+    }
+
+    .hero-chip.delay-2 {
+      animation-delay: -2.6s;
+    }
+
+    @keyframes floatOrb {
+      0%,
+      100% {
+        transform: translateY(0) translateX(0) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) translateX(6px) scale(1.04);
+      }
+    }
+
+    @keyframes chipFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink"
+  >
+    跳转到主要内容
+  </a>
+
+  <div class="mx-auto min-h-screen max-w-[430px] px-3 py-4">
+    <main id="main-content" class="relative overflow-hidden rounded-[34px] bg-white/55 shadow-shell ring-1 ring-white/70">
+      <section class="hero-grid px-5 pb-14 pt-6">
+        <div class="aurora-orb orb-1" aria-hidden="true"></div>
+        <div class="aurora-orb orb-2" aria-hidden="true"></div>
+        <div class="aurora-orb orb-3" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex items-start justify-between gap-3">
+          <div class="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] text-white/85 backdrop-blur-xl">
+            REVIEW TO WIN
+          </div>
+          <div class="flex gap-2">
+            <div class="hero-chip rounded-full border border-white/16 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/80 backdrop-blur-xl">
+              评价返奖
+            </div>
+            <div class="hero-chip delay-1 rounded-full border border-white/16 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/80 backdrop-blur-xl">
+              极速审核
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 mt-9">
+          <h1 class="text-balance max-w-[11ch] text-[34px] font-extrabold leading-[1.04] tracking-[-0.05em] text-white">
+            幸运大抽奖
+            <span class="block bg-gradient-to-r from-[#CCFFF0] via-white to-[#DDF5FF] bg-clip-text text-transparent">
+              百分百中奖
+            </span>
+          </h1>
+          <p class="mt-4 max-w-[22ch] text-[14px] leading-6 text-white/78">
+            完成评价截图上传后参与抽奖，视觉升级为更轻盈的 Aurora Glass 风格，流程更清晰，提交更安心。
+          </p>
+        </div>
+
+        <div class="relative z-10 mt-8 grid grid-cols-3 gap-2.5">
+          <article class="rounded-3xl border border-white/14 bg-white/10 px-3 py-3 text-white/88 backdrop-blur-xl">
+            <div class="text-[11px] text-white/62">审核时间</div>
+            <div class="mt-1 text-[15px] font-bold tracking-[-0.03em]">约 1-3 分钟</div>
+          </article>
+          <article class="rounded-3xl border border-white/14 bg-white/10 px-3 py-3 text-white/88 backdrop-blur-xl hero-chip delay-2">
+            <div class="text-[11px] text-white/62">支持平台</div>
+            <div class="mt-1 text-[15px] font-bold tracking-[-0.03em]">饿了么 / 美团</div>
+          </article>
+          <article class="rounded-3xl border border-white/14 bg-white/10 px-3 py-3 text-white/88 backdrop-blur-xl">
+            <div class="text-[11px] text-white/62">活动状态</div>
+            <div class="mt-1 text-[15px] font-bold tracking-[-0.03em]">进行中</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="relative -mt-7 rounded-t-[32px] bg-transparent px-4 pb-28">
+        <div class="glass-card rounded-[30px] px-4 pb-5 pt-4">
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-brand-600/70">Form Card</p>
+              <h2 class="mt-1 text-[24px] font-extrabold tracking-[-0.04em] text-ink">上传评价截图</h2>
+            </div>
+            <div class="rounded-full bg-brand-50 px-3 py-1.5 text-[11px] font-semibold text-brand-600">
+              全部必填
+            </div>
+          </div>
+
+          <p class="mb-5 text-[13px] leading-6 text-mist">
+            请填写真实下单信息并上传评价截图。我们使用更清晰的焦点态、错误态和提交反馈来提升填写成功率。
+          </p>
+
+          <form id="lottery-form" class="space-y-4" novalidate>
+            <div class="space-y-2">
+              <label for="platform" class="block text-[14px] font-bold text-ink">下单平台</label>
+              <div class="field-shell rounded-[24px] border border-line bg-white px-4 py-3 shadow-soft" data-field-shell>
+                <input
+                  id="platform"
+                  name="platform"
+                  type="text"
+                  required
+                  autocomplete="organization"
+                  placeholder="例如：饿了么"
+                  class="w-full border-none bg-transparent p-0 text-[15px] font-medium text-ink outline-none placeholder:text-mist/75"
+                />
+              </div>
+              <p class="text-[12px] leading-5 text-mist">请输入真实下单平台名称，便于系统匹配订单来源。</p>
+              <p class="hidden text-[12px] font-medium text-coral-600" data-error></p>
+            </div>
+
+            <div class="space-y-2">
+              <label for="orderId" class="block text-[14px] font-bold text-ink">订单号</label>
+              <div class="field-shell rounded-[24px] border border-line bg-white px-4 py-3 shadow-soft" data-field-shell>
+                <input
+                  id="orderId"
+                  name="orderId"
+                  type="text"
+                  required
+                  inputmode="numeric"
+                  placeholder="例如：40952901542001224"
+                  class="w-full border-none bg-transparent p-0 text-[15px] font-medium text-ink outline-none placeholder:text-mist/75"
+                />
+              </div>
+              <p class="text-[12px] leading-5 text-mist">需输入订单编号，以加速核验进度并减少人工复审。</p>
+              <p class="hidden text-[12px] font-medium text-coral-600" data-error></p>
+            </div>
+
+            <div class="space-y-2">
+              <label for="phone" class="block text-[14px] font-bold text-ink">手机号</label>
+              <div class="field-shell rounded-[24px] border border-line bg-white px-4 py-3 shadow-soft" data-field-shell>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="例如：15512345678"
+                  class="w-full border-none bg-transparent p-0 text-[15px] font-medium text-ink outline-none placeholder:text-mist/75"
+                />
+              </div>
+              <p class="text-[12px] leading-5 text-coral-600/90">需输入下单预留手机号，否则系统无法完成审核通过。</p>
+              <p class="hidden text-[12px] font-medium text-coral-600" data-error></p>
+            </div>
+
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-[15px] font-bold text-ink">请上传本单评价截图</h3>
+                  <p class="mt-1 text-[12px] leading-5 text-mist">请保证截图完整清晰，建议包含评价内容与订单对应信息。</p>
+                </div>
+                <div class="rounded-full bg-mint-400/10 px-3 py-1.5 text-[11px] font-semibold text-mint-600">
+                  JPG / PNG
+                </div>
+              </div>
+
+              <label
+                for="voucher"
+                id="uploadZone"
+                class="upload-zone block cursor-pointer rounded-[28px] px-5 py-6 shadow-soft"
+              >
+                <input id="voucher" name="voucher" type="file" required accept="image/*" class="sr-only" />
+                <div class="flex flex-col items-center text-center">
+                  <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-[22px] bg-white/90 shadow-soft">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 4V14" stroke="#249EF4" stroke-width="2" stroke-linecap="round" />
+                      <path d="M8.5 7.5L12 4L15.5 7.5" stroke="#249EF4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <rect x="4" y="13" width="16" height="7" rx="3.5" stroke="#29C79A" stroke-width="2" />
+                    </svg>
+                  </div>
+                  <p class="text-[15px] font-bold text-ink">点击上传评价截图</p>
+                  <p id="fileName" class="mt-2 text-[12px] leading-5 text-mist">未选择文件，推荐上传完整页面截图</p>
+                </div>
+              </label>
+              <p class="hidden text-[12px] font-medium text-coral-600" data-error data-file-error></p>
+            </div>
+
+            <section class="mt-2 rounded-[28px] bg-slate-50/90 px-3 py-4 ring-1 ring-slate-100">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-[15px] font-bold text-ink">评价步骤指引</h3>
+                  <p class="mt-1 text-[12px] leading-5 text-mist">左右两列分别对应饿了么与美团，排版更简洁，查看更轻松。</p>
+                </div>
+                <div class="rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-ink shadow-soft">
+                  图文时间轴
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <article class="relative rounded-[24px] bg-white px-3 py-4 shadow-soft ring-1 ring-brand-100/70">
+                  <div class="mb-4 flex items-center gap-2">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-brand-100 text-brand-600 shadow-soft">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 12C5 8.13401 8.13401 5 12 5H14.5C17.5376 5 20 7.46243 20 10.5C20 13.5376 17.5376 16 14.5 16H11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M9 19L5 12L9 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="text-[14px] font-bold text-ink">饿了么流程</h4>
+                      <p class="text-[11px] text-mist">从订单页进入评价中心</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-line" aria-hidden="true"></div>
+                  <div class="space-y-4 pl-8">
+                    <div class="relative">
+                      <span class="step-dot absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[11px] font-bold text-white">1</span>
+                      <p class="text-[13px] font-semibold text-ink">打开饿了么 App</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">进入订单列表找到对应外卖订单。</p>
+                    </div>
+                    <div class="relative">
+                      <span class="step-dot absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[11px] font-bold text-white">2</span>
+                      <p class="text-[13px] font-semibold text-ink">点击待评价</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">选择本单商品并填写评价内容。</p>
+                    </div>
+                    <div class="relative">
+                      <span class="step-dot absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[11px] font-bold text-white">3</span>
+                      <p class="text-[13px] font-semibold text-ink">进入评价中心截图</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">确保订单信息与评价内容同屏可见。</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="relative rounded-[24px] bg-white px-3 py-4 shadow-soft ring-1 ring-coral-100/80">
+                  <div class="mb-4 flex items-center gap-2">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-2xl bg-coral-400/15 text-coral-600 shadow-soft">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M7 7H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M7 12H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M7 17H13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="18" cy="17" r="2" fill="currentColor" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="text-[14px] font-bold text-ink">美团流程</h4>
+                      <p class="text-[11px] text-mist">从我的页面进入待评价</p>
+                    </div>
+                  </div>
+
+                  <div class="timeline-line warm" aria-hidden="true"></div>
+                  <div class="space-y-4 pl-8">
+                    <div class="relative">
+                      <span class="step-dot warm absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-coral-500 text-[11px] font-bold text-white">1</span>
+                      <p class="text-[13px] font-semibold text-ink">打开美团 App</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">进入“我的”页面查看近期订单。</p>
+                    </div>
+                    <div class="relative">
+                      <span class="step-dot warm absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-coral-500 text-[11px] font-bold text-white">2</span>
+                      <p class="text-[13px] font-semibold text-ink">找到待评价订单</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">完成评价后进入“我的评价”。</p>
+                    </div>
+                    <div class="relative">
+                      <span class="step-dot warm absolute -left-8 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-coral-500 text-[11px] font-bold text-white">3</span>
+                      <p class="text-[13px] font-semibold text-ink">截取完整凭证</p>
+                      <p class="mt-1 text-[11px] leading-5 text-mist">推荐保留订单号和手机号关联信息。</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </form>
+        </div>
+
+        <div class="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[430px] px-4 pb-4 pt-6">
+          <div class="rounded-t-[28px] bg-gradient-to-t from-white via-white/95 to-white/0 px-2 pt-4">
+            <div class="glass-card rounded-[28px] px-4 pb-4 pt-3">
+              <div class="mb-3 text-center">
+                <a href="javascript:void(0)" class="service-link text-[13px] font-semibold text-mist">人工客服</a>
+              </div>
+              <button
+                id="submitButton"
+                type="submit"
+                form="lottery-form"
+                class="cta-button w-full cursor-pointer rounded-[24px] px-5 py-4 text-[16px] font-extrabold tracking-[0.02em] text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+              >
+                确认提交
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="statusToast"
+          aria-live="polite"
+          class="status-toast fixed left-1/2 top-5 z-40 w-[calc(100%-24px)] max-w-[398px] -translate-x-1/2 rounded-[24px] bg-ink px-4 py-3 text-white shadow-shell"
+        >
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20 7L10 17L5 12" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="toastTitle" class="text-[14px] font-bold tracking-[-0.02em]">提交成功</p>
+              <p id="toastMessage" class="mt-1 text-[12px] leading-5 text-white/72">你的评价凭证已进入审核队列，请耐心等待结果。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById("lottery-form");
+      const uploadInput = document.getElementById("voucher");
+      const uploadZone = document.getElementById("uploadZone");
+      const fileName = document.getElementById("fileName");
+      const submitButton = document.getElementById("submitButton");
+      const toast = document.getElementById("statusToast");
+      const toastTitle = document.getElementById("toastTitle");
+      const toastMessage = document.getElementById("toastMessage");
+
+      const fieldRules = {
+        platform: {
+          validate(value) {
+            return value.trim().length >= 2;
+          },
+          message: "请填写真实下单平台，例如饿了么或美团。",
+        },
+        orderId: {
+          validate(value) {
+            return value.trim().length >= 8;
+          },
+          message: "订单号长度不足，请输入完整订单编号。",
+        },
+        phone: {
+          validate(value) {
+            return /^1\d{10}$/.test(value.trim());
+          },
+          message: "请输入 11 位下单预留手机号。",
+        },
+      };
+
+      function getShell(input) {
+        return input.closest("[data-field-shell]");
+      }
+
+      function getErrorNode(input) {
+        return input.closest(".space-y-2, .space-y-3")?.querySelector("[data-error]:not([data-file-error])");
+      }
+
+      function setFieldState(input, state, message) {
+        const shell = getShell(input);
+        const errorNode = getErrorNode(input);
+        if (!shell || !errorNode) return;
+
+        shell.classList.remove("is-error", "is-success");
+        errorNode.classList.add("hidden");
+        errorNode.textContent = "";
+
+        if (state === "error") {
+          shell.classList.add("is-error");
+          errorNode.textContent = message;
+          errorNode.classList.remove("hidden");
+        }
+
+        if (state === "success") {
+          shell.classList.add("is-success");
+        }
+      }
+
+      function validateInput(input) {
+        const rule = fieldRules[input.name];
+        if (!rule) return true;
+
+        const value = input.value || "";
+        if (!rule.validate(value)) {
+          setFieldState(input, "error", rule.message);
+          return false;
+        }
+
+        setFieldState(input, "success", "");
+        return true;
+      }
+
+      function setFileState(isValid, message) {
+        const errorNode = form.querySelector("[data-file-error]");
+        uploadZone.classList.remove("is-active");
+        errorNode.classList.add("hidden");
+        errorNode.textContent = "";
+
+        if (!isValid) {
+          errorNode.textContent = message;
+          errorNode.classList.remove("hidden");
+          return false;
+        }
+
+        uploadZone.classList.add("is-active");
+        return true;
+      }
+
+      function validateFile() {
+        const file = uploadInput.files && uploadInput.files[0];
+        if (!file) {
+          fileName.textContent = "未选择文件，推荐上传完整页面截图";
+          return setFileState(false, "请上传本单评价截图后再提交。");
+        }
+
+        fileName.textContent = "已选择：" + file.name;
+        return setFileState(true, "");
+      }
+
+      function showToast(title, message, tone) {
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toast.classList.remove("bg-ink", "bg-coral-600");
+        toast.classList.add(tone === "error" ? "bg-coral-600" : "bg-ink");
+        toast.classList.add("is-visible");
+
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      Object.keys(fieldRules).forEach(function (name) {
+        const input = form.elements[name];
+        input.addEventListener("blur", function () {
+          validateInput(input);
+        });
+        input.addEventListener("input", function () {
+          if (getShell(input)?.classList.contains("is-error")) {
+            validateInput(input);
+          }
+        });
+      });
+
+      uploadInput.addEventListener("change", validateFile);
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const allValid = ["platform", "orderId", "phone"].every(function (name) {
+          return validateInput(form.elements[name]);
+        }) && validateFile();
+
+        if (!allValid) {
+          showToast("请补全信息", "表单仍有未通过校验的内容，请根据提示完成填写。", "error");
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "提交中...";
+
+        window.setTimeout(function () {
+          submitButton.disabled = false;
+          submitButton.textContent = "确认提交";
+          showToast("提交成功", "评价凭证已进入审核队列，审核完成后将通知抽奖结果。", "success");
+          form.reset();
+
+          ["platform", "orderId", "phone"].forEach(function (name) {
+            const input = form.elements[name];
+            const shell = getShell(input);
+            const errorNode = getErrorNode(input);
+            shell.classList.remove("is-error", "is-success");
+            errorNode.classList.add("hidden");
+            errorNode.textContent = "";
+          });
+
+          uploadZone.classList.remove("is-active");
+          fileName.textContent = "未选择文件，推荐上传完整页面截图";
+          const fileError = form.querySelector("[data-file-error]");
+          fileError.classList.add("hidden");
+          fileError.textContent = "";
+        }, 1100);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>评价凭证提交</title>
+  <style>
+    :root {
+      --bg-app: #f7f1e6;
+      --paper: #fff8ef;
+      --paper-deep: #f0e0c5;
+      --paper-soft: #f7eddb;
+      --ink: #694228;
+      --ink-soft: #87624a;
+      --red: #fe5a2f;
+      --red-deep: #d21f23;
+      --orange: #ff8f1f;
+      --yellow: #ffd33c;
+      --yellow-deep: #ffb900;
+      --blue: #4c9fff;
+      --blue-deep: #2d6ee8;
+      --mt-yellow: #ffc73b;
+      --mt-deep: #f0a900;
+      --danger: #dd5c51;
+      --shadow-card: 0 20px 50px rgba(176, 86, 29, 0.18);
+      --shadow-shell: 0 36px 90px rgba(90, 41, 13, 0.22);
+      --radius-lg: 28px;
+      --radius-md: 22px;
+      --radius-sm: 18px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --action-height: 92px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, #efe3d1 0%, #f8f2e8 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px;
+    }
+
+    .phone-shell {
+      position: relative;
+      width: min(100%, 430px);
+      min-height: calc(100dvh - 32px);
+      border-radius: 34px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #ff5a2f 0%, #ff7928 21%, #ffdca7 21%, #f8f2e8 50%, #f8f2e8 100%);
+      box-shadow: var(--shadow-shell);
+      isolation: isolate;
+    }
+
+    .phone-shell::before,
+    .phone-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .phone-shell::before {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 254, 220, 0.35) 0%, rgba(255, 235, 133, 0.2) 18%, rgba(255, 127, 36, 0) 42%),
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.16), transparent 16%),
+        radial-gradient(circle at 84% 20%, rgba(255, 214, 95, 0.22), transparent 18%);
+      z-index: -1;
+    }
+
+    .phone-shell::after {
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: inherit;
+    }
+
+    .screen {
+      position: relative;
+      min-height: calc(100dvh - 32px);
+      padding: 20px 16px calc(var(--action-height) + 34px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 238px;
+      padding: 12px 10px 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -14px -22px auto;
+      height: 250px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 250, 203, 0.84) 0%, rgba(255, 221, 104, 0.58) 17%, rgba(255, 144, 48, 0.2) 34%, rgba(255, 97, 32, 0) 60%),
+        repeating-conic-gradient(from 0deg at 50% 14%, rgba(255, 255, 255, 0.22) 0deg 8deg, rgba(255, 255, 255, 0) 8deg 18deg);
+      opacity: 0.95;
+      transform: translateY(-20px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 244, 215, 0.2);
+      color: #fff8dd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-tag::before,
+    .hero-tag::after {
+      content: "✦";
+      font-size: 10px;
+      color: #ffe384;
+    }
+
+    .hero h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(38px, 10vw, 52px);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: transparent;
+      background: linear-gradient(180deg, #fffde8 0%, #ffe97f 40%, #ffc317 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 2px #c64009;
+      text-shadow:
+        0 4px 0 rgba(189, 63, 8, 0.88),
+        0 10px 18px rgba(167, 43, 3, 0.26);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff3c7;
+      text-shadow:
+        0 3px 0 rgba(178, 57, 12, 0.75),
+        0 8px 12px rgba(151, 33, 0, 0.18);
+    }
+
+    .float-item {
+      position: absolute;
+      z-index: 1;
+      font-size: 22px;
+      filter: drop-shadow(0 8px 12px rgba(152, 35, 0, 0.16));
+      animation: drift 4.6s infinite alternate var(--ease);
+      transform-origin: center;
+      user-select: none;
+    }
+
+    .float-item.coin-1 { top: 22px; left: 22px; animation-delay: 0.2s; }
+    .float-item.coin-2 { top: 38px; right: 28px; font-size: 24px; animation-delay: 1.2s; }
+    .float-item.red-1 { top: 110px; left: 12px; font-size: 26px; animation-delay: 0.8s; }
+    .float-item.red-2 { top: 124px; right: 8px; font-size: 25px; animation-delay: 1.8s; }
+    .float-item.coin-3 { top: 174px; right: 68px; font-size: 20px; animation-delay: 2.4s; }
+
+    .form-card {
+      position: relative;
+      z-index: 3;
+      margin-top: -14px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0)),
+        var(--paper);
+      border-radius: 32px 32px 0 0;
+      box-shadow: var(--shadow-card);
+      padding: 24px 16px 22px;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(161, 118, 81, 0.18);
+    }
+
+    .section-head {
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .section-head strong {
+      display: block;
+      font-size: 22px;
+      color: #7b471f;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head span {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #a37758;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 800;
+      color: #7d4922;
+    }
+
+    .hint {
+      margin-top: -2px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #997353;
+    }
+
+    .hint.warn {
+      color: var(--danger);
+    }
+
+    input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: var(--paper-soft);
+      color: #714622;
+      font-size: 15px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(212, 178, 136, 0.24);
+    }
+
+    input::placeholder {
+      color: #b2977e;
+    }
+
+    input:focus,
+    .upload-box:focus-within {
+      box-shadow:
+        0 0 0 3px rgba(255, 200, 67, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.58);
+    }
+
+    .upload-hint {
+      font-size: 11px;
+      color: #9a7558;
+    }
+
+    .upload-box {
+      position: relative;
+      border-radius: 22px;
+      border: 2px dashed rgba(216, 178, 126, 0.88);
+      background:
+        linear-gradient(180deg, rgba(255, 250, 242, 0.9), rgba(244, 231, 210, 0.74));
+      min-height: 132px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .upload-box::before,
+    .upload-box::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 209, 117, 0.16);
+      pointer-events: none;
+    }
+
+    .upload-box::before {
+      width: 92px;
+      height: 92px;
+      top: -20px;
+      right: -18px;
+    }
+
+    .upload-box::after {
+      width: 78px;
+      height: 78px;
+      bottom: -18px;
+      left: -10px;
+    }
+
+    .upload-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      padding: 16px;
+      color: #97653f;
+    }
+
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, rgba(255, 214, 131, 0.3), rgba(255, 194, 70, 0.12));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .upload-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #8d5a31;
+    }
+
+    .upload-desc {
+      font-size: 11px;
+      color: #a37a57;
+    }
+
+    .tutorial {
+      margin-top: 4px;
+      padding: 14px 10px 12px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fff9f0, #f6ead9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    }
+
+    .tutorial-head {
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #8a5f3b;
+    }
+
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: 64px 1fr 1fr 64px;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .flow {
+      display: grid;
+      gap: 6px;
+      justify-items: center;
+    }
+
+    .step {
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+    }
+
+    .node {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 6px 12px rgba(109, 91, 60, 0.14);
+    }
+
+    .flow.ele .node {
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+    }
+
+    .flow.mt .node {
+      background: linear-gradient(180deg, var(--mt-yellow) 0%, var(--mt-deep) 100%);
+      color: #7b4f00;
+    }
+
+    .step span {
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.2;
+      color: #7c644f;
+      letter-spacing: -0.01em;
+    }
+
+    .line {
+      width: 2px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(176, 152, 124, 0.1), rgba(176, 152, 124, 0.7));
+    }
+
+    .sample-shot {
+      min-height: 174px;
+      border-radius: 18px;
+      padding: 10px 9px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 10px 18px rgba(143, 114, 66, 0.09);
+    }
+
+    .sample-shot.ele {
+      background:
+        linear-gradient(180deg, #eaf4ff 0%, #dceeff 100%);
+      border: 1px solid rgba(94, 158, 242, 0.18);
+    }
+
+    .sample-shot.mt {
+      background:
+        linear-gradient(180deg, #fff5d7 0%, #ffefc1 100%);
+      border: 1px solid rgba(230, 180, 40, 0.18);
+    }
+
+    .shot-top {
+      height: 18px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .shot-banner {
+      height: 54px;
+      border-radius: 14px;
+      margin-bottom: 9px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.18));
+    }
+
+    .shot-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+
+    .shot-stars i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .shot-line {
+      height: 8px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .shot-line.short {
+      width: 72%;
+    }
+
+    .shot-line.tiny {
+      width: 54%;
+    }
+
+    .shot-footer {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .shot-thumb {
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .helper-link {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: #8c8377;
+      text-decoration: none;
+    }
+
+    .helper-link:hover {
+      color: #6f6659;
+    }
+
+    .action-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+      background:
+        linear-gradient(180deg, rgba(248, 242, 232, 0), rgba(248, 242, 232, 0.96) 24%, rgba(248, 242, 232, 1) 100%);
+      z-index: 5;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 18px 16px;
+      background:
+        linear-gradient(180deg, #ffe666 0%, #ffd53a 45%, #ffbe0b 100%);
+      color: #7a4700;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow:
+        0 16px 28px rgba(255, 191, 11, 0.34),
+        inset 0 2px 0 rgba(255, 255, 255, 0.62),
+        inset 0 -4px 8px rgba(183, 124, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px) scale(0.995);
+    }
+
+    @keyframes drift {
+      0% {
+        transform: translateY(0) rotate(-6deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(4deg);
+      }
+      100% {
+        transform: translateY(3px) rotate(-3deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-shell">
+    <div class="screen">
+      <section class="hero" aria-label="活动头图">
+        <span class="float-item coin-1" aria-hidden="true">🌕</span>
+        <span class="float-item coin-2" aria-hidden="true">🌕</span>
+        <span class="float-item coin-3" aria-hidden="true">🌕</span>
+        <span class="float-item red-1" aria-hidden="true">🧧</span>
+        <span class="float-item red-2" aria-hidden="true">🧧</span>
+
+        <div class="hero-copy">
+          <span class="hero-tag">中奖后请提交评价凭证</span>
+          <h1>幸运大抽奖</h1>
+          <p>百分百中奖</p>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-head">
+          <strong>提交评价凭证</strong>
+          <span>请填写真实订单信息，系统将优先审核</span>
+        </div>
+
+        <form id="voucher-form">
+          <div class="field">
+            <label for="platform">下单平台</label>
+            <input id="platform" name="platform" type="text" placeholder="例如：饿了么" required />
+          </div>
+
+          <div class="field">
+            <label for="order-id">订单号</label>
+            <div class="hint">需输入订单编号，加速审核进度</div>
+            <input id="order-id" name="order-id" type="text" placeholder="例如：4095290..." required />
+          </div>
+
+          <div class="field">
+            <label for="phone">手机号</label>
+            <div class="hint warn">需输入下单预留的手机号，否则系统无法审核通过</div>
+            <input id="phone" name="phone" type="tel" placeholder="例如：155****" required />
+          </div>
+
+          <div class="field">
+            <label for="proof">请上传本单评价截图</label>
+            <div class="upload-hint">请确保截图中可清晰看见评价内容及订单对应信息</div>
+            <label class="upload-box" for="proof">
+              <input id="proof" name="proof" type="file" accept="image/*" required />
+              <span class="upload-inner">
+                <span class="upload-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 4V14" stroke="#A4652E" stroke-width="2" stroke-linecap="round" />
+                    <path d="M8.5 7.5L12 4L15.5 7.5" stroke="#A4652E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="4" y="13" width="16" height="7" rx="3.5" stroke="#A4652E" stroke-width="2" />
+                  </svg>
+                </span>
+                <span class="upload-title">点击上传</span>
+                <span class="upload-desc">支持 JPG / PNG 格式，建议清晰完整</span>
+              </span>
+            </label>
+          </div>
+
+          <section class="tutorial" aria-label="评价截图样例教程">
+            <div class="tutorial-head">评价截图参考流程</div>
+            <div class="tutorial-grid">
+              <div class="flow ele">
+                <div class="step">
+                  <div class="node">1</div>
+                  <span>饿了么APP</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">2</div>
+                  <span>订单</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">3</div>
+                  <span>待评价</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">4</div>
+                  <span>评价中心</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">5</div>
+                  <span>截图</span>
+                </div>
+              </div>
+
+              <div class="sample-shot ele" aria-hidden="true">
+                <div class="shot-top"></div>
+                <div class="shot-banner"></div>
+                <div class="shot-stars">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="shot-line"></div>
+                <div class="shot-line short"></div>
+                <div class="shot-line"></div>
+                <div class="shot-line tiny"></div>
+                <div class="shot-footer">
+                  <span class="shot-thumb"></span>
+                  <span class="shot-thumb"></span>
+                  <span class="shot-thumb"></span>
+                </div>
+              </div>
+
+              <div class="sample-shot mt" aria-hidden="true">
+                <div class="shot-top"></div>
+                <div class="shot-banner"></div>
+                <div class="shot-stars">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="shot-line"></div>
+                <div class="shot-line short"></div>
+                <div class="shot-line"></div>
+                <div class="shot-line tiny"></div>
+                <div class="shot-footer">
+                  <span class="shot-thumb"></span>
+                  <span class="shot-thumb"></span>
+                  <span class="shot-thumb"></span>
+                </div>
+              </div>
+
+              <div class="flow mt">
+                <div class="step">
+                  <div class="node">1</div>
+                  <span>美团APP</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">2</div>
+                  <span>我的</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">3</div>
+                  <span>待评价</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">4</div>
+                  <span>我的评价</span>
+                </div>
+                <div class="line"></div>
+                <div class="step">
+                  <div class="node">5</div>
+                  <span>截图</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <a class="helper-link" href="javascript:void(0)">🎧 人工客服</a>
+        </form>
+      </section>
+
+      <div class="action-bar">
+        <button class="submit-btn" type="submit" form="voucher-form">确认提交</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>H5 抽奖活动主会场</title>
+  <meta
+    name="description"
+    content="现代年轻化的 H5 抽奖活动主会场，包含活动海报、动态中奖弹幕、CTA 横幅、奖品宫格、大奖诱导区与底部固定操作台。"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#DDE7FF",
+            mist: "#91A4D5",
+            shell: "#0A1020",
+            panel: "#101935",
+            panel2: "#121F41",
+            line: "#243760",
+            cyan: "#46D7FF",
+            violet: "#7C5CFF",
+            lime: "#98FF78",
+            rose: "#FF5EA8",
+            gold: "#FFD66B",
+          },
+          boxShadow: {
+            shell: "0 30px 90px rgba(4, 10, 24, 0.62)",
+            card: "0 16px 34px rgba(10, 18, 38, 0.34)",
+            glow: "0 0 0 1px rgba(70, 215, 255, 0.18), 0 18px 38px rgba(70, 215, 255, 0.18)",
+            cta: "0 16px 36px rgba(152, 255, 120, 0.24), 0 0 0 1px rgba(152, 255, 120, 0.18)",
+          },
+          borderRadius: {
+            "4xl": "2rem",
+            "5xl": "2.5rem",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(124, 92, 255, 0.16) 0%, rgba(124, 92, 255, 0) 26%),
+        radial-gradient(circle at bottom, rgba(70, 215, 255, 0.12) 0%, rgba(70, 215, 255, 0) 32%),
+        linear-gradient(180deg, #040814 0%, #071020 100%);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      color: #dde7ff;
+      overflow-x: hidden;
+    }
+
+    .phone-shell {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+        linear-gradient(180deg, #0a1020 0%, #0d1430 100%);
+      box-shadow:
+        0 34px 110px rgba(4, 10, 24, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-poster {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 18%),
+        radial-gradient(circle at 82% 14%, rgba(70, 215, 255, 0.24) 0%, rgba(70, 215, 255, 0) 22%),
+        linear-gradient(135deg, #0f2057 0%, #0d4aa6 32%, #0897c9 68%, #7c5cff 100%);
+    }
+
+    .hero-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 24%),
+        radial-gradient(circle at 60% 0%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 26%);
+      pointer-events: none;
+    }
+
+    .hero-poster::after {
+      content: "";
+      position: absolute;
+      left: -16%;
+      right: -16%;
+      bottom: -38px;
+      height: 116px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 0%, rgba(10, 16, 32, 0), rgba(10, 16, 32, 0.55) 60%, rgba(10, 16, 32, 0.94) 100%);
+      pointer-events: none;
+    }
+
+    .poster-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0));
+      pointer-events: none;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: 0.74;
+      mix-blend-mode: screen;
+      animation: floatBlob 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .aurora-blob.blob-a {
+      width: 170px;
+      height: 170px;
+      right: -28px;
+      top: -36px;
+      background: radial-gradient(circle, rgba(70, 215, 255, 0.42) 0%, rgba(70, 215, 255, 0) 72%);
+    }
+
+    .aurora-blob.blob-b {
+      width: 140px;
+      height: 140px;
+      left: -24px;
+      top: 68px;
+      background: radial-gradient(circle, rgba(124, 92, 255, 0.42) 0%, rgba(124, 92, 255, 0) 72%);
+      animation-delay: -3s;
+    }
+
+    .aurora-blob.blob-c {
+      width: 100px;
+      height: 100px;
+      right: 42px;
+      bottom: 56px;
+      background: radial-gradient(circle, rgba(152, 255, 120, 0.28) 0%, rgba(152, 255, 120, 0) 72%);
+      animation-delay: -6s;
+    }
+
+    .glass-tag {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow:
+        0 16px 28px rgba(8, 16, 38, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .side-floating {
+      position: absolute;
+      right: 12px;
+      top: 86px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-pill {
+      width: 44px;
+      min-height: 110px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      letter-spacing: 0.16em;
+    }
+
+    .marquee-shell {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04)),
+        rgba(11, 19, 38, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 18px 30px rgba(3, 9, 23, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .marquee-shell::before,
+    .marquee-shell::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .marquee-shell::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(11, 19, 38, 0.98), rgba(11, 19, 38, 0));
+    }
+
+    .marquee-shell::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(11, 19, 38, 0.98), rgba(11, 19, 38, 0));
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 12px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .marquee-row {
+      overflow: hidden;
+    }
+
+    .marquee-row[data-speed="slow"] .marquee-track {
+      animation: marqueeMove 28s linear infinite;
+    }
+
+    .marquee-row[data-speed="fast"] .marquee-track {
+      animation: marqueeMove 22s linear infinite;
+    }
+
+    .bullet-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(221, 231, 255, 0.9);
+      font-size: 12px;
+      line-height: 1;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #98ff78, #46d7ff);
+      box-shadow: 0 0 0 4px rgba(70, 215, 255, 0.08);
+      flex: none;
+    }
+
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at left, rgba(70, 215, 255, 0.18) 0%, rgba(70, 215, 255, 0) 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+        rgba(13, 22, 44, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 24%, rgba(255, 255, 255, 0.14) 48%, transparent 72%);
+      transform: translateX(-120%);
+      animation: sheen 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .shine-btn {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .shine-btn::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(152, 255, 120, 0.32), rgba(152, 255, 120, 0) 62%);
+      animation: pulseGlow 2.8s ease-in-out infinite;
+      z-index: -2;
+    }
+
+    .shine-btn::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      width: 32%;
+      left: -42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-18deg);
+      animation: scan 3.4s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .prize-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+        rgba(14, 22, 46, 0.96);
+      transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .prize-card:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 34px rgba(10, 18, 38, 0.34),
+        0 0 0 1px rgba(70, 215, 255, 0.16);
+    }
+
+    .prize-card:active {
+      transform: scale(0.985);
+    }
+
+    .prize-thumb {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 24% 24%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 28%),
+        linear-gradient(135deg, rgba(70, 215, 255, 0.16), rgba(124, 92, 255, 0.18));
+    }
+
+    .prize-thumb::before {
+      content: "";
+      position: absolute;
+      inset: auto -8px -16px auto;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(152, 255, 120, 0.24), rgba(152, 255, 120, 0));
+      filter: blur(4px);
+    }
+
+    .stack-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+        rgba(14, 22, 46, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bottom-bar {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04)),
+        rgba(9, 15, 31, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 18px 44px rgba(3, 8, 20, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-btn {
+      transition:
+        transform 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease,
+        background-color 150ms ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+    }
+
+    .live-pill {
+      animation: blinkSoft 1.8s ease-in-out infinite;
+    }
+
+    .toast {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes marqueeMove {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes floatBlob {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(8px, -12px, 0) scale(1.04);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%,
+      100% {
+        opacity: 0.5;
+        transform: scale(0.98);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes scan {
+      0% {
+        left: -42%;
+      }
+      65%,
+      100% {
+        left: 118%;
+      }
+    }
+
+    @keyframes sheen {
+      0% {
+        transform: translateX(-120%);
+      }
+      55%,
+      100% {
+        transform: translateX(135%);
+      }
+    }
+
+    @keyframes blinkSoft {
+      0%,
+      100% {
+        opacity: 0.75;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-900"
+  >
+    跳转到主要内容
+  </a>
+
+  <div class="mx-auto min-h-screen max-w-[430px] px-3 py-4">
+    <main id="main-content" class="phone-shell rounded-[34px] border border-white/6 pb-40">
+      <section class="hero-poster min-h-[332px] px-5 pb-16 pt-6">
+        <div class="poster-grid" aria-hidden="true"></div>
+        <div class="aurora-blob blob-a" aria-hidden="true"></div>
+        <div class="aurora-blob blob-b" aria-hidden="true"></div>
+        <div class="aurora-blob blob-c" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="glass-tag rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-white/90">
+            MAIN VENUE
+          </div>
+          <div class="glass-tag rounded-full px-3 py-1.5 text-[11px] font-bold text-gold">
+            价值 4999 元大奖
+          </div>
+        </div>
+
+        <div class="side-floating">
+          <button
+            type="button"
+            class="side-pill glass-tag cursor-pointer rounded-[20px] border border-white/10 px-2 py-3 text-center text-[12px] font-semibold text-white/86 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+          >
+            活动规则
+          </button>
+          <button
+            type="button"
+            class="side-pill glass-tag cursor-pointer rounded-[20px] border border-white/10 px-2 py-3 text-center text-[12px] font-semibold text-white/86 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+          >
+            个人中心
+          </button>
+        </div>
+
+        <div class="relative z-10 mt-7 max-w-[84%]">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-white/80 backdrop-blur-xl">
+            <span class="live-pill h-2 w-2 rounded-full bg-lime"></span>
+            旅行大奖限时开启
+          </div>
+          <h1 class="mt-4 text-[40px] font-black leading-[0.92] tracking-[-0.06em] text-white">
+            阳光云南
+          </h1>
+          <p class="mt-3 max-w-[22ch] text-[14px] leading-6 text-white/78">
+            这里先用高质感渐变海报作为占位，后续你可以直接替换成正式 KV 图，不会影响整体布局与内容层级。
+          </p>
+        </div>
+
+        <div class="relative z-10 mt-8 grid grid-cols-2 gap-3">
+          <article class="glass-tag rounded-[24px] px-4 py-3">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-white/58">Campaign</p>
+            <p class="mt-1 text-[15px] font-bold text-white">下单即送抽奖机会</p>
+          </article>
+          <article class="glass-tag rounded-[24px] px-4 py-3">
+            <p class="text-[11px] uppercase tracking-[0.12em] text-white/58">Experience</p>
+            <p class="mt-1 text-[15px] font-bold text-white">年轻化游戏主会场</p>
+          </article>
+        </div>
+
+        <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a1020] to-transparent"></div>
+      </section>
+
+      <section class="-mt-8 px-4">
+        <div class="marquee-shell rounded-[28px] border border-white/8 px-3 py-3">
+          <div class="mb-2 flex items-center justify-between gap-3 px-2">
+            <div class="flex items-center gap-2">
+              <div class="h-8 w-8 rounded-full bg-cyan/10 ring-1 ring-cyan/20 grid place-items-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 11.5C5 8.46243 7.46243 6 10.5 6H13.5C16.5376 6 19 8.46243 19 11.5C19 14.5376 16.5376 17 13.5 17H11" stroke="#46D7FF" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M7 12H17" stroke="#46D7FF" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-[12px] font-semibold text-white/90">实时中奖播报</p>
+                <p class="text-[11px] text-mist">Mock 数据自动生成，原生 JS 驱动</p>
+              </div>
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-white/66">
+              LIVE
+            </div>
+          </div>
+
+          <p class="sr-only">中奖播报区域，展示用户获得红包与实物奖品的滚动信息。</p>
+
+          <div class="space-y-2" aria-hidden="true">
+            <div class="marquee-row" data-speed="slow">
+              <div class="marquee-track" id="marqueeTrack1"></div>
+            </div>
+            <div class="marquee-row opacity-80" data-speed="fast">
+              <div class="marquee-track" id="marqueeTrack2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-4 pt-4">
+        <div class="cta-banner rounded-[30px] border border-white/8 px-4 py-4 shadow-card">
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <div class="inline-flex items-center gap-2 rounded-full border border-cyan/18 bg-cyan/10 px-3 py-1.5 text-[11px] font-semibold text-cyan">
+                <span class="h-2 w-2 rounded-full bg-cyan"></span>
+                抽奖机会增长中
+              </div>
+              <h2 class="mt-3 text-[22px] font-black leading-[1.1] tracking-[-0.04em] text-white">
+                下单即可获得抽奖机会 +1
+              </h2>
+              <p class="mt-2 max-w-[22ch] text-[13px] leading-6 text-white/66">
+                完成下单后自动累积抽奖次数，活动流程更短，转化路径更直接。
+              </p>
+            </div>
+
+            <button
+              id="orderBtn"
+              type="button"
+              class="shine-btn min-h-[104px] min-w-[104px] cursor-pointer rounded-full border border-lime/30 bg-gradient-to-br from-lime via-[#52F5B0] to-cyan px-4 text-center text-[16px] font-black leading-tight text-slate-950 shadow-cta focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lime/30"
+            >
+              立即<br />下单
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-4 pt-5">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-cyan/72">Prize Grid</p>
+            <h2 class="mt-1 text-[24px] font-black tracking-[-0.04em] text-white">奖品展示宫格</h2>
+          </div>
+          <div class="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-white/72">
+            8 项奖品
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="78" height="56" viewBox="0 0 156 112" fill="none" aria-hidden="true">
+                <rect x="20" y="18" width="116" height="70" rx="12" fill="url(#laptopScreen)" />
+                <rect x="28" y="26" width="100" height="54" rx="8" fill="#091120" />
+                <path d="M14 88H142L130 99C128 101 125 102 122 102H34C31 102 28 101 26 99L14 88Z" fill="#C9D6FF" fill-opacity=".78"/>
+                <defs>
+                  <linearGradient id="laptopScreen" x1="20" y1="18" x2="136" y2="88" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#46D7FF"/>
+                    <stop offset=".55" stop-color="#7C5CFF"/>
+                    <stop offset="1" stop-color="#FF5EA8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">苹果笔记本</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">高价值数码大奖，占位图可后续替换。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="70" height="70" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="30" y="10" width="60" height="100" rx="16" fill="url(#phoneBody)" />
+                <rect x="35" y="18" width="50" height="84" rx="12" fill="#091120" />
+                <circle cx="60" cy="28" r="3" fill="#DDE7FF" fill-opacity=".6"/>
+                <defs>
+                  <linearGradient id="phoneBody" x1="30" y1="10" x2="90" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#F6F9FF"/>
+                    <stop offset=".52" stop-color="#C8D8FF"/>
+                    <stop offset="1" stop-color="#7C5CFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">iPhone 7 MAX</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">人气奖品卡位，适合展示重点实物礼品。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="76" height="76" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="44" y="6" width="32" height="108" rx="16" fill="#1B223B" />
+                <rect x="24" y="30" width="72" height="60" rx="20" fill="url(#watchFace)" />
+                <rect x="34" y="40" width="52" height="40" rx="12" fill="#08101C" />
+                <defs>
+                  <linearGradient id="watchFace" x1="24" y1="30" x2="96" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#46D7FF"/>
+                    <stop offset="1" stop-color="#98FF78"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">Apple Watch</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">可穿戴奖项位，玻璃卡面更有科技感。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="84" height="64" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+                <rect x="18" y="18" width="124" height="86" rx="20" fill="url(#cashPack)" />
+                <rect x="34" y="30" width="92" height="22" rx="11" fill="#FFD66B" fill-opacity=".9" />
+                <circle cx="80" cy="70" r="18" fill="#FFD66B" />
+                <path d="M72 70H88" stroke="#A23D00" stroke-width="6" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="cashPack" x1="18" y1="18" x2="142" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF5EA8"/>
+                    <stop offset="1" stop-color="#7C5CFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">500 元红包</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">高转化现金奖项，适合放在强曝光位置。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="72" height="72" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <rect x="22" y="24" width="76" height="68" rx="18" fill="url(#speakerBody)" />
+                <circle cx="60" cy="58" r="18" fill="#091120" />
+                <circle cx="60" cy="58" r="8" fill="#46D7FF" />
+                <defs>
+                  <linearGradient id="speakerBody" x1="22" y1="24" x2="98" y2="92" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E9F2FF"/>
+                    <stop offset="1" stop-color="#7C5CFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">蓝牙音箱</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">适合作为中腰部奖品，提升丰富度。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="74" height="74" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <path d="M38 18H82L92 44H28L38 18Z" fill="#FFD66B" />
+                <rect x="20" y="42" width="80" height="54" rx="16" fill="url(#ticketCard)" />
+                <path d="M40 60H80" stroke="#08101C" stroke-width="6" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="ticketCard" x1="20" y1="42" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#98FF78"/>
+                    <stop offset="1" stop-color="#46D7FF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">旅行券礼包</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">和主题大奖关联，适合做主题延展奖。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="74" height="74" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="40" fill="url(#coinRing)" />
+                <circle cx="60" cy="60" r="22" fill="#0A1020" />
+                <path d="M50 60H70" stroke="#FFD66B" stroke-width="6" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="coinRing" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFE29C"/>
+                    <stop offset="1" stop-color="#F0A700"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">88 元红包</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">小额高频奖项，有助于提升中奖感知。</p>
+          </button>
+
+          <button type="button" class="prize-card cursor-pointer rounded-[26px] border border-white/8 p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <div class="prize-thumb flex h-[108px] items-center justify-center rounded-[22px]">
+              <svg width="84" height="60" viewBox="0 0 160 112" fill="none" aria-hidden="true">
+                <rect x="18" y="30" width="124" height="52" rx="18" fill="url(#coupon)" />
+                <circle cx="28" cy="56" r="10" fill="#0A1020" />
+                <circle cx="132" cy="56" r="10" fill="#0A1020" />
+                <path d="M54 56H106" stroke="#08101C" stroke-width="7" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="coupon" x1="18" y1="30" x2="142" y2="82" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#46D7FF"/>
+                    <stop offset="1" stop-color="#FF5EA8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="mt-3 text-[14px] font-bold text-white">满减神券包</p>
+            <p class="mt-1 text-[12px] leading-5 text-mist">促活型权益奖项，适合后续复购承接。</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="px-4 pt-5">
+        <div class="relative h-[162px]">
+          <div class="stack-card translate-y-5 scale-[0.96] opacity-50"></div>
+          <div class="stack-card translate-y-2 scale-[0.985] opacity-72"></div>
+          <div class="relative h-full rounded-[32px] border border-white/10 bg-gradient-to-br from-white/10 to-white/4 px-5 py-5 shadow-card">
+            <div class="inline-flex items-center gap-2 rounded-full border border-gold/18 bg-gold/10 px-3 py-1.5 text-[11px] font-semibold text-gold">
+              <span class="h-2 w-2 rounded-full bg-gold"></span>
+              Grand Prize
+            </div>
+            <h2 class="mt-4 text-[30px] font-black leading-[1.02] tracking-[-0.05em] text-white">
+              赢取价值
+              <span class="bg-gradient-to-r from-gold via-white to-cyan bg-clip-text text-transparent">4999 元大奖</span>
+            </h2>
+            <p class="mt-3 max-w-[23ch] text-[13px] leading-6 text-mist">
+              底部诱导区使用堆叠卡片增强层次感，后续可替换成大奖说明、倒计时或权益清单。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="pointer-events-none fixed inset-x-0 bottom-0 z-20 mx-auto h-28 max-w-[430px] bg-gradient-to-t from-[#040814] via-[#040814]/86 to-transparent"></div>
+
+  <nav class="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[430px] px-4 pb-4">
+    <div class="bottom-bar rounded-[30px] border border-white/8 px-4 py-3">
+      <div class="grid grid-cols-3 items-end gap-3">
+        <button
+          type="button"
+          class="nav-btn cursor-pointer rounded-[24px] border border-white/8 bg-white/5 px-3 py-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+        >
+          <span class="mx-auto grid h-12 w-12 place-items-center rounded-full border border-cyan/25 bg-cyan/10 text-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 7H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8 17H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="6" cy="7" r="1.5" fill="currentColor"/>
+              <circle cx="6" cy="12" r="1.5" fill="currentColor"/>
+              <circle cx="6" cy="17" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="mt-2 block text-[12px] font-bold text-white/78">抽奖记录</span>
+        </button>
+
+        <button
+          id="drawBtn"
+          type="button"
+          class="nav-btn cursor-pointer rounded-[28px] border border-lime/25 bg-gradient-to-b from-lime/22 to-cyan/16 px-3 pb-4 pt-3 text-center shadow-cta focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lime/20"
+        >
+          <span class="mx-auto grid h-[72px] w-[72px] place-items-center rounded-full border border-lime/35 bg-gradient-to-br from-lime via-[#8AF9AE] to-cyan text-slate-950 shadow-[0_12px_24px_rgba(152,255,120,0.2)]">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 4V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M4 12H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="mt-2 block text-[13px] font-black text-white">立即抽奖</span>
+          <span class="mt-0.5 block text-[12px] font-semibold text-lime">剩余 2 次</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn cursor-pointer rounded-[24px] border border-white/8 bg-white/5 px-3 py-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
+        >
+          <span class="mx-auto grid h-12 w-12 place-items-center rounded-full border border-violet/25 bg-violet/10 text-violet">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8.5 8.5L12 5L15.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 19H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mt-2 block text-[12px] font-bold text-white/78">立即提现</span>
+          <span class="mt-0.5 block text-[12px] font-semibold text-violet">￥2.86</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div
+    id="toast"
+    aria-live="polite"
+    class="toast fixed left-1/2 top-5 z-40 w-[calc(100%-24px)] max-w-[398px] -translate-x-1/2 rounded-[24px] border border-white/10 bg-[#0B1326]/95 px-4 py-3 shadow-shell backdrop-blur-xl"
+  >
+    <div class="flex items-start gap-3">
+      <div class="grid h-10 w-10 place-items-center rounded-full bg-lime/12 text-lime">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 7L10 17L5 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <p id="toastTitle" class="text-[14px] font-bold text-white">操作成功</p>
+        <p id="toastMessage" class="mt-1 text-[12px] leading-5 text-white/68">主会场按钮交互已触发。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const track1 = document.getElementById("marqueeTrack1");
+      const track2 = document.getElementById("marqueeTrack2");
+      const orderBtn = document.getElementById("orderBtn");
+      const drawBtn = document.getElementById("drawBtn");
+      const toast = document.getElementById("toast");
+      const toastTitle = document.getElementById("toastTitle");
+      const toastMessage = document.getElementById("toastMessage");
+
+      const rewards = [
+        "获得 0.8 元红包",
+        "获得 2.88 元红包",
+        "获得 18 元红包",
+        "获得 88 元红包",
+        "获得 500 元红包",
+        "获得 Apple Watch",
+        "获得 旅行券礼包",
+        "获得 满减神券包"
+      ];
+
+      function randomPhone() {
+        const prefix = ["138", "139", "150", "152", "158", "176", "182", "185", "188"];
+        const head = prefix[Math.floor(Math.random() * prefix.length)];
+        const tail = String(Math.floor(1000 + Math.random() * 9000));
+        return head + "****" + tail;
+      }
+
+      function randomReward() {
+        return rewards[Math.floor(Math.random() * rewards.length)];
+      }
+
+      function buildBullet(count) {
+        let html = "";
+        for (let i = 0; i < count; i += 1) {
+          html +=
+            '<span class="bullet-item">' +
+            '<span class="bullet-dot"></span>' +
+            "恭喜 " +
+            randomPhone() +
+            " " +
+            randomReward() +
+            "</span>";
+        }
+        return html;
+      }
+
+      function renderMarquee(track, count) {
+        const segment = buildBullet(count);
+        track.innerHTML = segment + segment;
+      }
+
+      function showToast(title, message) {
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toast.classList.add("is-visible");
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      renderMarquee(track1, 8);
+      renderMarquee(track2, 7);
+
+      window.setInterval(function () {
+        renderMarquee(track1, 8);
+        renderMarquee(track2, 7);
+      }, 12000);
+
+      orderBtn.addEventListener("click", function () {
+        showToast("跳转下单", "这里可接入你的下单页链接或小程序跳转逻辑。");
+      });
+
+      drawBtn.addEventListener("click", function () {
+        showToast("开始抽奖", "主操作按钮已触发，当前剩余抽奖次数：2。");
+      });
+    })();
+  </script>
+</body>
+</html>
